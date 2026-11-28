@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALF — Detalhes da Série (1986–1990)</title>
+    <style>
+        :root {
+            --bg-color: #141210;
+            --card-bg: #1e1b18;
+            --accent-amber: #d97724;
+            --accent-gold: #f4a261;
+            --text-main: #f3efe6;
+            --text-muted: #b5aca0;
+            --border-color: #332d27;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: linear-gradient(145deg, #27211c, #181512);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(217, 119, 36, 0.15);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-amber);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            font-size: 2.75rem;
+            color: var(--accent-gold);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover {
+            border-color: var(--accent-amber);
+            color: var(--accent-gold);
+        }
+
+        section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        h2 {
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .grid-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-item {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-amber);
+        }
+
+        .info-label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .info-value {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        .cast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .cast-card {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 1.1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .cast-actor {
+            font-weight: 700;
+            color: var(--accent-gold);
+            font-size: 1.05rem;
+        }
+
+        .cast-role {
+            font-size: 0.85rem;
+            color: var(--accent-amber);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .cast-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        th {
+            color: var(--accent-gold);
+            font-weight: 600;
+            background-color: rgba(0, 0, 0, 0.25);
+        }
+
+        ul.trivia-list {
+            list-style: none;
+        }
+
+        ul.trivia-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        ul.trivia-list li::before {
+            content: "★";
+            position: absolute;
+            left: 0;
+            color: var(--accent-amber);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="badge">Sitcom Clássica • 1986–1990</span>
+            <h1>ALF</h1>
+            <p class="subtitle"><em>Alf, Uma Coisa do Outro Mundo</em> (Portugal) • <em>ALF, o ETeimoso</em> (Brasil)</p>
+        </header>
+
+        <nav>
+            <a href="#ficha">Ficha Técnica</a>
+            <a href="#sinopse">Sinopse</a>
+            <a href="#elenco">Elenco Principal</a>
+            <a href="#temporadas">Temporadas</a>
+            <a href="#curiosidades">Curiosidades</a>
+        </nav>
+
+        <section id="ficha">
+            <h2>Ficha Técnica</h2>
+            <div class="grid-info">
+                <div class="info-item">
+                    <span class="info-label">Título Original</span>
+                    <span class="info-value">ALF (Alien Life Form)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Criação</span>
+                    <span class="info-value">Paul Fusco e Tom Patchett</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Exibição Original</span>
+                    <span class="info-value">22 set 1986 – 24 mar 1990 (NBC)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Formato</span>
+                    <span class="info-value">4 Temporadas (102 episódios)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Estreia em Portugal</span>
+                    <span class="info-value">26 de fevereiro de 1987 (RTP1)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Duração Média</span>
+                    <span class="info-value">23 minutos por episódio</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="sinopse">
+            <h2>Sinopse</h2>
+            <p>
+                A série acompanha <strong>Gordon Shumway</strong>, um extraterrestre sarcástico, peludo e com um apetite insaciável — especialmente por gatos — que foge do planeta <strong>Melmac</strong> instantes antes da sua explosão nuclear.
+            </p>
+            <p>
+                Ao seguir um sinal de rádio amador vindo da Terra, a sua nave espacial despenha-se diretamente no telhado da garagem da família <strong>Tanner</strong>, nos subúrbios de Los Angeles. Batizado de <em>ALF</em> (acrónimo para <em>Alien Life Form</em>), o visitante acaba por ser acolhido pela família, que tenta mantê-lo escondido dos vizinhos curiosos (os Ochmonek) e da <em>Alien Task Force</em>, uma divisão secreta das forças armadas norte-americanas.
+            </p>
+        </section>
+
+        <section id="elenco">
+            <h2>Elenco Principal</h2>
+            <div class="cast-grid">
+                <div class="cast-card">
+                    <span class="cast-actor">Paul Fusco</span>
+                    <span class="cast-role">Voz e Manipulação de ALF</span>
+                    <p class="cast-desc">Criador da personagem e responsável pela voz e movimentos da marioneta principal. Nas raras cenas de corpo inteiro, o ator Michu Meszaros vestia o fato.</p>
+                </div>
+                <div class="cast-card">
+                    <span class="cast-actor">Max Wright</span>
+                    <span class="cast-role">Willie Tanner</span>
+                    <p class="cast-desc">Assistente social pacato e chefe de família que tenta constantemente conter o caos provocado por ALF dentro de casa.</p>
+                </div>
+                <div class="cast-card">
+                    <span class="cast-actor">Anne Schedeen</span>
+                    <span class="cast-role">Kate Tanner</span>
+                    <p class="cast-desc">A mãe pragmática que inicialmente resiste à presença do alienígena, mas acaba por desenvolver um forte laço maternal com ele.</p>
+                </div>
+                <div class="cast-card">
+                    <span class="cast-actor">Andrea Elson</span>
+                    <span class="cast-role">Lynn Tanner</span>
+                    <p class="cast-desc">A filha adolescente dos Tanner, que frequentemente ajuda ALF a adaptar-se aos costumes humanos.</p>
+                </div>
+                <div class="cast-card">
+                    <span class="cast-actor">Benji Gregory</span>
+                    <span class="cast-role">Brian Tanner</span>
+                    <p class="cast-desc">O filho mais novo da família e o melhor amigo e cúmplice de aventuras de ALF.</p>
+                </div>
+                <div class="cast-card">
+                    <span class="cast-actor">John LaMotta e Liz Sheridan</span>
+                    <span class="cast-role">Trevor e Raquel Ochmonek</span>
+                    <p class="cast-desc">Os vizinhos intrometidos que estão sempre a um passo de descobrir o segredo escondido na casa ao lado.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="temporadas">
+            <h2>Guia de Temporadas</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Temporada</th>
+                        <th>Episódios</th>
+                        <th>Estreia (EUA)</th>
+                        <th>Final (EUA)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.ª Temporada</td>
+                        <td>26</td>
+                        <td>22 de setembro de 1986</td>
+                        <td>11 de maio de 1987</td>
+                    </tr>
+                    <tr>
+                        <td>2.ª Temporada</td>
+                        <td>26</td>
+                        <td>21 de setembro de 1987</td>
+                        <td>9 de maio de 1988</td>
+                    </tr>
+                    <tr>
+                        <td>3.ª Temporada</td>
+                        <td>26</td>
+                        <td>3 de outubro de 1988</td>
+                        <td>8 de maio de 1989</td>
+                    </tr>
+                    <tr>
+                        <td>4.ª Temporada</td>
+                        <td>24</td>
+                        <td>18 de setembro de 1989</td>
+                        <td>24 de março de 1990</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="curiosidades">
+            <h2>Curiosidades e Desfecho</h2>
+            <ul class="trivia-list">
+                <li><strong>Gravações sem público:</strong> Devido aos inúmeros alçapões no chão do cenário necessários para manipular o boneco de ALF, as gravações decorriam em estúdio fechado e as risadas eram adicionadas na pós-produção.</li>
+                <li><strong>Títulos musicais:</strong> Todos os 102 episódios da série têm o título original inspirado numa música conhecida (como <em>"Stranger in the Night"</em> ou <em>"Help Me, Rhonda"</em>).</li>
+                <li><strong>O final em aberto:</strong> Cancelada de forma inesperada no fim da 4.ª temporada, a série terminou num <em>cliffhanger</em> dramático em que ALF é cercado pelos militares. A história só recebeu uma conclusão em 1996, com o telefilme <em>Project: ALF</em>.</li>
+                <li><strong>Derivados:</strong> O sucesso da personagem originou duas séries animadas (<em>ALF: The Animated Series</em> e <em>ALF Tales</em>), além de bandas desenhadas da Marvel.</li>
+            </ul>
+        </section>
+
+        <footer>
+            Página informativa sobre a série ALF • Formato HTML autónomo sem dependências externas
+        </footer>
+    </div>
+</body>
+</html>
